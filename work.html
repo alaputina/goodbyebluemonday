@@ -11,21 +11,37 @@
 <script>if (new Date().getDay() === 1) document.documentElement.className = 'monday';</script>
 <style>
 html{background:#ffffff}
-html.monday{background:#89CFF0}
+html.monday{background:#9FC3ED}
+html.monday body{color:#ffffff}
 body{margin:0;color:#000000;font-family:'Times New Roman',Times,serif}
-a{color:#000000;text-decoration:none}
-a:hover{color:#444444}
-.page{box-sizing:border-box;min-height:100vh;display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:24px;padding:21px 0 64px 25px}
+body.panel-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:0.7}
+.page{box-sizing:border-box;min-height:100vh;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:24px;padding:21px 0 64px 25px}
 .page header{flex:0 0 158px;padding-top:8px}
 .logo{display:inline-block;font-family:'IM Fell English SC','IM Fell English',Georgia,serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:-1.2px}
 .page main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .page section{display:flex;flex-direction:column;gap:3px}
 .strip{list-style:none;margin:0;padding:0;display:flex;gap:1px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip li{flex:0 0 auto;height:clamp(200px,28.5vw,350px);aspect-ratio:16/9;background:#e6e6e6}
+.strip li{flex:0 0 auto;width:max(42%,min(80%,280px));aspect-ratio:16/9;background:#e6e6e6}
+.still{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .strip img{display:block;width:100%;height:100%;object-fit:cover}
 .page h2{margin:0;font-weight:400;font-size:18px;line-height:22px}
-.desc{margin:0;width:360px;max-width:100%;font-size:16px;line-height:21px}
+.desc{margin:0;width:537px;max-width:100%;font-size:16px;line-height:21px}
+.viewall{display:none;align-self:flex-end;min-width:44px;min-height:36px;margin-top:-4px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:22px;line-height:1;text-align:right;cursor:pointer}
+.page{transition:transform .45s cubic-bezier(.32,.72,0,1)}
+body.panel-open .page{transform:translateX(-28%)}
+.panel{position:fixed;inset:0;z-index:50;background:#ffffff;color:#000000;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .45s cubic-bezier(.32,.72,0,1);visibility:hidden;box-shadow:-12px 0 30px rgba(0,0,0,.08);touch-action:pan-y}
+html.monday .panel{background:#9FC3ED;color:#ffffff}
+body.panel-open .panel{transform:translateX(0);visibility:visible}
+.panel.dragging{transition:none}
+.panel-bar{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:6px 8px;background:inherit}
+.panel-bar h2{margin:0;text-align:center;font-weight:400;font-size:17px;line-height:22px}
+.panel-back{width:44px;height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:22px;line-height:1;text-align:left;padding-left:6px;cursor:pointer}
+.panel-list{display:flex;flex-direction:column;gap:2px;max-width:1200px;margin:0 auto;padding-bottom:48px}
+.panel-list img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:600px){.page{padding:20px 20px 56px}.page header{flex:0 0 100%;padding-top:4px}.desc{width:auto}.strip{overflow:visible}.strip li{width:100%}.strip li:not(:first-child){display:none}.viewall{display:block}}
 </style>
 </head>
 <body>
@@ -35,29 +51,108 @@ a:hover{color:#444444}
 </header>
 <main>
 
-<section>
+<section data-title="JACKIE JACKSON">
 <ul class="strip" tabindex="0" aria-label="JACKIE JACKSON stills">
-<li><img src="images/jackie-jackson-1.jpg" width="1600" height="900" alt="JACKIE JACKSON still: a figure in a blue hoodie checks a phone in a bedroom with vertical blinds"></li>
-<li><img src="images/jackie-jackson-2.jpg" width="1600" height="900" alt="JACKIE JACKSON still: a girl with braids in a grey hoodie leans over a classroom desk"></li>
-<li><img src="images/jackie-jackson-3.jpg" width="1600" height="900" alt="JACKIE JACKSON still: layered double exposure of a long-haired blond figure and a figure in a knit hat, under screen overlays"></li>
-<li><img src="images/jackie-jackson-4.jpg" width="1600" height="900" alt="JACKIE JACKSON still: close-up of a figure in a black beanie holding food, looking off to the side"></li>
-<li><img src="images/jackie-jackson-5.jpg" width="1600" height="900" alt="JACKIE JACKSON still: low-angle close-up of a figure in a beanie on a phone, blond hair hanging into frame"></li>
+<li><button class="still" type="button" aria-label="View all JACKIE JACKSON stills"><img src="images/jackie-jackson-1.jpg" width="1600" height="900" alt="JACKIE JACKSON still: a figure in a blue hoodie checks a phone in a bedroom with vertical blinds"></button></li>
+<li><button class="still" type="button" aria-label="View all JACKIE JACKSON stills"><img src="images/jackie-jackson-2.jpg" width="1600" height="900" alt="JACKIE JACKSON still: a girl with braids in a grey hoodie leans over a classroom desk"></button></li>
+<li><button class="still" type="button" aria-label="View all JACKIE JACKSON stills"><img src="images/jackie-jackson-3.jpg" width="1600" height="900" alt="JACKIE JACKSON still: layered double exposure of a long-haired blond figure and a figure in a knit hat, under screen overlays"></button></li>
+<li><button class="still" type="button" aria-label="View all JACKIE JACKSON stills"><img src="images/jackie-jackson-4.jpg" width="1600" height="900" alt="JACKIE JACKSON still: close-up of a figure in a black beanie holding food, looking off to the side"></button></li>
+<li><button class="still" type="button" aria-label="View all JACKIE JACKSON stills"><img src="images/jackie-jackson-5.jpg" width="1600" height="900" alt="JACKIE JACKSON still: low-angle close-up of a figure in a beanie on a phone, blond hair hanging into frame"></button></li>
 </ul>
+<button class="viewall" type="button" aria-label="View all JACKIE JACKSON stills">→</button>
 <h2>JACKIE JACKSON</h2>
 <p class="desc">Coming-of-age story about Dusty, a high school outcast who finds his first real friend in Jackie Jackson, a charismatic 17-year-old gun broker.</p>
 </section>
 
-<section>
+<section data-title="FOR COLE – FIST FIGHT">
 <ul class="strip" tabindex="0" aria-label="FOR COLE – FIST FIGHT stills">
-<li><img src="images/fist-fight-1.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: a figure in a blood-spattered white shirt and black tie lurches under a spotlight"></li>
-<li><img src="images/fist-fight-2.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: the blood-spattered figure sits in a chair on a grainy blue screen, hand to face"></li>
-<li><img src="images/fist-fight-3.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: the bloodied figure in a white shirt and tie grins mid-swing against a dark blue background"></li>
-<li><img src="images/fist-fight-4.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: a figure in a green cap and pink tee sits on a couch in a warmly lit living room"></li>
+<li><button class="still" type="button" aria-label="View all FIST FIGHT stills"><img src="images/fist-fight-1.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: a figure in a blood-spattered white shirt and black tie lurches under a spotlight"></button></li>
+<li><button class="still" type="button" aria-label="View all FIST FIGHT stills"><img src="images/fist-fight-2.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: the blood-spattered figure sits in a chair on a grainy blue screen, hand to face"></button></li>
+<li><button class="still" type="button" aria-label="View all FIST FIGHT stills"><img src="images/fist-fight-3.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: the bloodied figure in a white shirt and tie grins mid-swing against a dark blue background"></button></li>
+<li><button class="still" type="button" aria-label="View all FIST FIGHT stills"><img src="images/fist-fight-4.jpg" width="1600" height="900" loading="lazy" alt="FIST FIGHT still: a figure in a green cap and pink tee sits on a couch in a warmly lit living room"></button></li>
 </ul>
+<button class="viewall" type="button" aria-label="View all FIST FIGHT stills">→</button>
 <h2>FOR COLE – FIST FIGHT</h2>
 </section>
 
 </main>
 </div>
+
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true">
+<div class="panel-bar">
+<button class="panel-back" type="button" aria-label="Back to Work">←</button>
+<h2 id="panel-title"></h2>
+<span aria-hidden="true"></span>
+</div>
+<div class="panel-list"></div>
+</div>
+
+<script>
+(function () {
+  var body = document.body;
+  var panel = document.querySelector('.panel');
+  var title = document.getElementById('panel-title');
+  var list = panel.querySelector('.panel-list');
+  var back = panel.querySelector('.panel-back');
+  var opener = null;
+
+  function open(section, from) {
+    opener = from;
+    title.textContent = section.getAttribute('data-title');
+    list.innerHTML = '';
+    section.querySelectorAll('.strip img').forEach(function (img) {
+      var copy = document.createElement('img');
+      copy.src = img.getAttribute('src');
+      copy.alt = img.alt;
+      list.appendChild(copy);
+    });
+    panel.scrollTop = 0;
+    panel.setAttribute('aria-hidden', 'false');
+    body.classList.add('panel-open');
+    back.focus({ preventScroll: true });
+  }
+
+  function close() {
+    panel.style.transform = '';
+    body.classList.remove('panel-open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.page section').forEach(function (section) {
+    section.querySelectorAll('.still, .viewall').forEach(function (btn) {
+      btn.addEventListener('click', function () { open(section, btn); });
+    });
+  });
+  back.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('panel-open')) close();
+  });
+
+  // Swipe right to go back, like iOS.
+  var x0 = null, y0 = 0, dx = 0, horizontal = null;
+  panel.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; horizontal = null;
+  });
+  panel.addEventListener('pointermove', function (e) {
+    if (x0 === null) return;
+    var mx = e.clientX - x0, my = e.clientY - y0;
+    if (horizontal === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) horizontal = Math.abs(mx) > Math.abs(my);
+    if (!horizontal) return;
+    dx = Math.max(0, mx);
+    panel.classList.add('dragging');
+    panel.style.transform = 'translateX(' + dx + 'px)';
+  });
+  function end() {
+    if (x0 === null) return;
+    x0 = null;
+    panel.classList.remove('dragging');
+    if (horizontal && dx > window.innerWidth * 0.3) close(); else panel.style.transform = '';
+  }
+  panel.addEventListener('pointerup', end);
+  panel.addEventListener('pointercancel', end);
+})();
+</script>
 </body>
 </html>
